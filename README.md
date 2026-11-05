@@ -22,12 +22,8 @@
 </p>
 
 <p align="center">
-  <a href="https://odorspaces.github.io/">
-    <img src="https://img.shields.io/badge/Project-Page-17243c?style=flat-square" alt="Project page">
-  </a>
-  <a href="https://arxiv.org/abs/2611.05738">
-    <img src="https://img.shields.io/badge/arXiv-2611.05738-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv">
-  </a>
+  <a href="https://odorspaces.github.io/"><img src="https://img.shields.io/badge/Project-Page-17243c?style=flat-square" alt="Project page"></a>
+  <a href="https://arxiv.org/abs/2611.05738"><img src="https://img.shields.io/badge/arXiv-2611.05738-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
   <img src="https://img.shields.io/badge/Code_%26_Dataset-Coming_Soon-dba16f?style=flat-square" alt="Code and dataset coming soon">
 </p>
 
