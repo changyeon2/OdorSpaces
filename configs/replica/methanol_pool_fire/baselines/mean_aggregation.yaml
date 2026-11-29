@@ -1,0 +1,50 @@
+# Rule-based agents, mean gas aggregation - replica, methanol_pool_fire
+# Paths may use ${ODORSPACES_DATA} (default: <repo>/data); relative paths are relative to the repo root.
+
+# ---------------------------------------------------------------- run
+EVAL_SEEDS: [1820523715, 1734599770, 1025797756]   # one evaluation per seed
+USE_HABITAT_SIM: false   # false: cached depth images only; true: Habitat-Sim renders missing images (--habitat_sim overrides)
+TORCH_GPU_ID: 0
+SIMULATOR_GPU_ID: 0
+
+# ---------------------------------------------------------------- task and data
+SCENE_DATASET: replica
+TASK: methanol_pool_fire
+GAS_TYPE: CO2
+FDS_CONFIG_PATH: configs/fds/replica.json
+FDS_EXPORTED_SLICES_FOLDER_PATH: ${ODORSPACES_DATA}/replica/fds/methanol_pool_fire
+SCENE_INFO_PATH: ${ODORSPACES_DATA}/replica/scene_info
+IMAGE_OBS_CACHE_PATH: ${ODORSPACES_DATA}/replica/depth_images
+SCENE_CONFIG_FILE_TEMPLATE: ${ODORSPACES_DATA}/replica/scenes/FILL_THIS_SCENE_NAME/FILL_THIS_SCENE_NAME.stage_config.json   # Habitat-Sim only
+DATASET_CONFIG_PATH: ${ODORSPACES_DATA}/replica/scenes/replica.scene_dataset_config.json   # Habitat-Sim only
+
+# ---------------------------------------------------------------- scene split
+TRAIN_SCENE_NAMES: [frl_apartment_3, office_4, frl_apartment_2, hotel_0, frl_apartment_0, room_0, frl_apartment_1, office_0, apartment_0]
+VAL_SCENE_NAMES: [apartment_2, frl_apartment_5, office_3, room_2]
+TEST_SCENE_NAMES: [apartment_1, frl_apartment_4, office_2, room_1]
+VAL_EPISODES_PER_SCENE: 10    # sampled per scene with the evaluation seed
+TEST_EPISODES_PER_SCENE: 10
+
+# ---------------------------------------------------------------- agent and observations
+FORWARD_DISTANCE: 0.5        # grid step (m)
+MOVE_TIME: 10               # FDS frames per action (1 frame = 0.25 s)
+WAIT_TIME: 4               # FDS frames sensed after each action
+GAS_GRID_POSITIONS: center,front,right,left,back   # gas probes around the agent
+GAS_GRID_CELL_SIZE: 0.5      # probe distance from the agent (m)
+VERTICAL_GAS_POSITIONS: ground+0.5,ground+1.0,ground+1.5,ground+2.0   # probe heights
+USE_DEPTH: true
+USE_GPS_QUEUE: true         # per-step (x, z) relative to the start and heading
+GPS_QUEUE_LENGTH: 10
+
+# ---------------------------------------------------------------- episode start
+USE_MIN_GAS_THRESHOLD: true   # start when gas at the spawn point first reaches START_GAS_THRESHOLD
+START_GAS_THRESHOLD: 0.002
+EVAL_MAX_SPAWN_DISTANCE: 9.0  # geodesic start distance in evaluation (m)
+
+# ---------------------------------------------------------------- reward
+REWARD_PROFILE: odorspaces_shaped
+USE_DISTANCE_REWARD: true
+USE_STOP_REWARD: true
+
+# ---------------------------------------------------------------- rule-based agents
+GAS_STAT: mean   # aggregate each probe's gas values with max or mean

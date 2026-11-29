@@ -1,0 +1,80 @@
+# OdorSpaces (ours) - mp3d, propane_gas_leak
+# Paths may use ${ODORSPACES_DATA} (default: <repo>/data); relative paths are relative to the repo root.
+
+# ---------------------------------------------------------------- run
+TRAINING_SEED: 573946629
+EVAL_SEEDS: [1820523715, 1734599770, 1025797756]   # one evaluation per seed
+USE_HABITAT_SIM: false   # false: cached depth images only; true: Habitat-Sim renders missing images (--habitat_sim overrides)
+WANDB_MODE: offline      # online | offline | disabled
+TORCH_GPU_ID: 0
+SIMULATOR_GPU_ID: 0
+
+# ---------------------------------------------------------------- task and data
+SCENE_DATASET: mp3d
+TASK: propane_gas_leak
+GAS_TYPE: PROPANE
+FDS_CONFIG_PATH: configs/fds/mp3d.json
+FDS_EXPORTED_SLICES_FOLDER_PATH: ${ODORSPACES_DATA}/mp3d/fds/propane_gas_leak
+SCENE_INFO_PATH: ${ODORSPACES_DATA}/mp3d/scene_info
+IMAGE_OBS_CACHE_PATH: ${ODORSPACES_DATA}/mp3d/depth_images
+SCENE_CONFIG_FILE_TEMPLATE: ${ODORSPACES_DATA}/mp3d/scenes/FILL_THIS_SCENE_NAME/FILL_THIS_SCENE_NAME.ply   # Habitat-Sim only
+DATASET_CONFIG_PATH: default   # Habitat-Sim only
+
+# ---------------------------------------------------------------- scene split
+TRAIN_SCENE_NAMES: [17DRP5sb8fy, GdvgFV5R1Z5, sKLMLpTHeUy, i5noydFURQK, ULsKaCPVFJR, PX4nDJXEHrG, VFuaQ6m2Qom, 2n8kARJN3HM, mJXqzFtmKg4, ur6pFq6Qu1A, 759xd9YjKW5, B6ByNegPMKs, Vvot9Ly1tCj]
+VAL_SCENE_NAMES: [yqstnuAEVhm, pLe4wQe7qrG, 2azQ1b91cZZ, q9vSo1VnCiC, QUCTc6BB5sX, 8194nk5LbLH]
+TEST_SCENE_NAMES: [UwV83HsGsw3, oLBMNvg9in8, fzynW3qQPVF, ARNzJeq3xxb, gxdoqLR6rwA, zsNo4HB9uLZ]
+VAL_EPISODES_PER_SCENE: 10    # sampled per scene with the evaluation seed
+TEST_EPISODES_PER_SCENE: 10
+
+# ---------------------------------------------------------------- agent and observations
+FORWARD_DISTANCE: 0.5        # grid step (m)
+MOVE_TIME: 10               # FDS frames per action (1 frame = 0.25 s)
+WAIT_TIME: 10               # FDS frames sensed after each action
+GAS_GRID_POSITIONS: center,front,right,left,back   # gas probes around the agent
+GAS_GRID_CELL_SIZE: 0.5      # probe distance from the agent (m)
+VERTICAL_GAS_POSITIONS: ground,ground+0.5,ground+1.0,ground+1.5   # probe heights
+USE_DEPTH: true
+USE_GPS_QUEUE: true         # per-step (x, z) relative to the start and heading
+GPS_QUEUE_LENGTH: 10
+
+# ---------------------------------------------------------------- episode start
+USE_MIN_GAS_THRESHOLD: true   # start when gas at the spawn point first reaches START_GAS_THRESHOLD
+START_GAS_THRESHOLD: 0.029
+EVAL_MAX_SPAWN_DISTANCE: 9.0  # geodesic start distance in evaluation (m)
+
+# ---------------------------------------------------------------- reward
+REWARD_PROFILE: odorspaces_shaped
+USE_DISTANCE_REWARD: true
+USE_STOP_REWARD: true
+
+# ---------------------------------------------------------------- policy
+POLICY_ARCHITECTURE: odorspaces   # odorspaces | drt_rl
+USE_RECURRENT_MEMORY: true
+
+# ---------------------------------------------------------------- training
+USE_CURRICULUM_LEARNING: true
+CURRICULUM_DISTANCES: [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0]   # spawn distances (m), one stage per NUM_UPDATES/len
+NUM_PROCESSES: 5           # parallel environments
+NUM_UPDATES: 40000
+LOG_INTERVAL: 10
+CHECKPOINT_INTERVAL: 500    # updates between checkpoints
+
+RL:
+  PPO:
+    clip_param: 0.1
+    ppo_epoch: 4
+    num_mini_batch: 1
+    value_loss_coef: 0.5
+    entropy_coef: 0.2
+    lr: 0.00025
+    eps: 1.0e-05
+    max_grad_norm: 0.5
+    num_steps: 150   # rollout length per update
+    hidden_size: 512   # GRU hidden size
+    use_gae: true
+    gamma: 0.99
+    tau: 0.95
+    use_linear_clip_decay: true
+    use_lr_scheduler: true
+    reward_window_size: 50   # updates averaged for logging

@@ -1,0 +1,15 @@
+numpy==1.26.4
+scipy==1.13.1
+numba==0.60.0
+llvmlite==0.43.0
+
+torch==2.8.0
+gym==0.23.0
+zarr==2.18.2
+numcodecs==0.12.1
+networkx==3.2.1
+easydict==1.13
+PyYAML==6.0.3
+opencv-python==4.11.0.86
+tqdm==4.67.1
+wandb==0.25.1
