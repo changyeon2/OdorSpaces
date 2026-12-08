@@ -1,4 +1,4 @@
-"""Direction world model + EXPO-style editing on top of DepthFlashSAC (results/README Section 12).
+"""Direction world model + EXPO-style editing on top of DepthFlashSAC.
 
 The world model W reads the actor's input x = [vector obs, depth features] (gas + depth only) and outputs a von Mises
 distribution over the most likely direction to the source in the agent's frame (the first step of the shortest

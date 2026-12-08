@@ -79,10 +79,10 @@ def parse():
                     help="E8: training episodes also run until the gas recording ends (as evaluation), not max_steps")
     ap.add_argument("--coarse_crop", type=int, default=0, help="E2: coarse egocentric gas-map crop (cells; 0 = off)")
     ap.add_argument("--coarse_res", type=float, default=2.0)
-    ap.add_argument("--mem_traces", action="store_true", help="Section 10: memory traces of the inlet reading")
-    ap.add_argument("--mem_map", action="store_true", help="Section 10: gas-map std / recency / background channels")
+    ap.add_argument("--mem_traces", action="store_true", help="memory traces of the inlet reading")
+    ap.add_argument("--mem_map", action="store_true", help="gas-map std / recency / background channels")
     ap.add_argument("--world", default="none", choices=["none", "obs", "expo", "local"],
-                    help="Section 12: direction world model (odorsim/rl/world_dir.py): its output as an observation, "
+                    help="direction world model (odorsim/rl/world_dir.py): its output as an observation, "
                          "or EXPO-style base actions + edit policy + on-the-fly selection")
     ap.add_argument("--expo_n", type=int, default=8, help="--world expo: directions sampled per state")
     ap.add_argument("--expo_beta", type=float, default=0.5, help="--world expo: largest edit per motion dim")

@@ -1,6 +1,6 @@
-"""Local next-step direction model + EXPO-style editing on top of DepthFlashSAC (results/README Section 12).
+"""Local next-step direction model + EXPO-style editing on top of DepthFlashSAC.
 
-The source direction itself is not predictable from local observations on new scenes (Section 12, offline benchmark:
+The source direction itself is not predictable from local observations on new scenes (offline benchmark:
 cos 0.25-0.36 even with the teacher's 3x3 patch). What the policy needs is different: given what the robot can
 observe now, which way is best to step next. The model N reads the actor's input x = [vector obs, depth features]
 (gas + depth only) and outputs, for K directions in the robot's frame, the value of stepping that way,
@@ -51,7 +51,7 @@ def nfeat(q, nl):
 class LocalDirFlashSAC(DepthFlashSAC):
     def __init__(self, vec_dim, img_shape, priv_dim, act_dim, num_envs, total_updates, device, cfg, seed=0, k=8,
                  beta=0.5, temp=0.5, w_turn=1.0, active_height=True, sel="value", base_mode="pursuit", feat=True):
-        """Ablations (Section 13): sel="random" picks the direction uniformly (N still trained and shown to the actor);
+        """Ablations: sel="random" picks the direction uniformly (N still trained and shown to the actor);
         base_mode="none" drops the base action (the actor acts over the full range, reading N's features; N's targets
         are then the critic's value of each pursuit base alone); feat=False hides N's features from the actor; temp <= 0
         picks the argmax direction in training too."""

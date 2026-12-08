@@ -66,11 +66,11 @@ def _load_policy(run, dev, stochastic=False, policy_file="policy.pt", as_depth=F
     if p["algo"] == "flashsac_depth":
         cfg = json.load(open(os.path.join(run, "config.json")))["algo"]
         return sd["sensor"] + "+depth", DepthActorPolicy(p, cfg, sd["act_dim"], dev, stochastic)
-    if p["algo"] == "world_dir":  # Section 12: direction world model + actor / edit policy (gas + depth only)
+    if p["algo"] == "world_dir":  # direction world model + actor / edit policy (gas + depth only)
         from odorsim.rl.world_dir import WorldDirPolicy
         cfg = json.load(open(os.path.join(run, "config.json")))["algo"]
         return sd["sensor"] + "+depth", WorldDirPolicy(p, cfg, sd["act_dim"], dev)
-    if p["algo"] == "local_dir":  # Section 12: local next-step direction model + edit policy (gas + depth only)
+    if p["algo"] == "local_dir":  # local next-step direction model + edit policy (gas + depth only)
         from odorsim.rl.local_dir import LocalDirPolicy
         cfg = json.load(open(os.path.join(run, "config.json")))["algo"]
         return sd["sensor"] + "+depth", LocalDirPolicy(p, cfg, sd["act_dim"], dev)
@@ -345,12 +345,12 @@ PAPER_CHUNK = 20  # episodes (= gas slots) per env batch
 
 
 def obs_kwargs(run):
-    """Observation options a run was trained with (its config.json "env"; E2's coarse gas map, Section 10 memories),
+    """Observation options a run was trained with (its config.json "env"; the coarse gas map, the memory channels),
     as a hashable key for building its evaluation env."""
     e = json.load(open(os.path.join(run, "config.json"))).get("env", {})
     kw = tuple((k, e[k]) for k in ("coarse_crop", "coarse_res") if k in e and e.get("coarse_crop"))
     kw += tuple((k, True) for k in ("mem_traces", "mem_map") if e.get(k))
-    if e.get("arm_radius", 0.5) != 0.5:  # Section 13 ablations
+    if e.get("arm_radius", 0.5) != 0.5:  # arm-length ablations
         kw += (("arm_radius", e["arm_radius"]),)
     if e.get("lock_dims"):
         kw += (("lock_dims", tuple(e["lock_dims"])),)
@@ -479,7 +479,7 @@ def paper_main(a, dev):
 
 
 # ----------------------------------------------------------------------------- generalization diagnostics
-# Internal diagnostics only (results/README, generalization diagnostics): they change the evaluation scenes or the
+# Internal diagnostics only (generalization diagnostics): they change the evaluation scenes or the
 # depth input, so they never feed a paper-protocol table. Same rules, start times and spawn construction as --paper.
 DEPTH_MODES = {"normal": "the rendered depth", "const": "a fixed depth image (the batch mean at the first step)",
                "shuffle": "the current depth frame of another episode in the batch"}

@@ -32,7 +32,7 @@ SPLITS = {  # same split as the OdorSpaces Replica configs (both tasks)
     "test": ["apartment_1", "frl_apartment_4", "office_2", "room_1"],
 }
 SENSORS = ("single_active", "single_fixed", "array", "vertical", "lr4", "lr_active", "plus_active", "arm_active")
-# Sensor layouts (results/README Section 11, minimal sensor sets): horizontal inlet offsets in the agent frame
+# Sensor layouts (minimal sensor sets): horizontal inlet offsets in the agent frame
 # (forward, left; `array_offset` m apart) x heights. Fixed-height layouts read at the task's array_heights; "active"
 # layouts read at the commanded inlet height h (an extra action), like single_active.
 #   array        v1's array: centre, front, right, left, back x 4 heights (20 inlets)
@@ -54,7 +54,7 @@ def sensor_layout(sensor, o):
 
 
 def heldout_source(scene, cand_id, frac):
-    """Diagnostic source split inside the train scenes (D1, results/README): a fixed `frac` of each scene's source
+    """Diagnostic source split inside the train scenes (diagnostics): a fixed `frac` of each scene's source
     candidates, chosen by a hash of (scene, candidate id) so every run and evaluation agrees."""
     return zlib.crc32(f"{scene}/{cand_id}".encode()) % 1000 < round(frac * 1000)
 
@@ -660,7 +660,7 @@ class VecOdorEnv:
         return torch.cat(out, 1)
 
     def geo_direction(self, radius=0.3, k=16):
-        """Privileged label for the direction world model (results/README Section 12): the unit direction, in the
+        """Privileged label for the direction world model: the unit direction, in the
         agent frame (forward, mirrored left), to the point on a circle of `radius` m around the agent with the
         smallest geodesic distance to the source, i.e. the first step of the shortest path. Returns (N, 2) and
         whether the agent is already within `radius` of the source (then the direction is the straight line)."""
