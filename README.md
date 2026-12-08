@@ -210,6 +210,10 @@ After all seeds in `EVAL_SEEDS` are evaluated, the mean ± sample standard devia
 
 Results can differ across GPU models. Reproduced numbers may therefore differ slightly from the paper; differences within the standard deviations reported in the paper are expected.
 
+## Continuous-space version
+
+[`continuous/`](continuous/README.md) runs the Replica tasks with a continuous robot pose and continuous actions, the FDS field interpolated at the gas inlet, and live depth rendering. It uses the same data and evaluation protocol, and includes FlashSAC learners, a rotating-arm inlet and a re-implementation of the paper method for comparison.
+
 ## Acknowledgements
 
 Simulation and rendering use [Habitat-Sim and Habitat-Lab](https://github.com/facebookresearch/habitat-sim), the gas fields are simulated with the [Fire Dynamics Simulator (FDS)](https://pages.nist.gov/fds-smv/), and the 3D scenes come from [Replica](https://github.com/facebookresearch/Replica-Dataset) and [Matterport3D](https://niessner.github.io/Matterport/). The codebase is built in part on [SoundSpaces](https://github.com/facebookresearch/sound-spaces). We thank them for open-sourcing their code and data.

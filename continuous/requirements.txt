@@ -1,0 +1,3 @@
+# Only for scripts/decimate_replica.py (decimated meshes for depth rendering); the rest uses the main environment.
+pymeshlab
+trimesh
