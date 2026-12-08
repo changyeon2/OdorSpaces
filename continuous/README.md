@@ -41,7 +41,7 @@ If the scene data has no navmesh, `build_assets.py` computes one with habitat's 
 
 ## Training and evaluation
 
-Run everything from `continuous/` with `PYTHONPATH=.`. Each run writes `config.json`, `log.jsonl`, `ckpt.pt`, the final `policy.pt` and 8 saved policies `snap_1.pt` … `snap_8.pt` to its `--run_dir`. On one RTX A5000 with 16 CPUs, stage A takes about 0.7 h and stage B (30M steps, depth) about 2.5 h.
+Run everything from `continuous/` with `PYTHONPATH=.`. Each run writes `config.json`, `log.jsonl`, `ckpt.pt`, the final `policy.pt` and 8 saved policies `snap_1.pt` … `snap_8.pt` to its `--run_dir`. Training needs a GPU with about 24 GB of memory for the replay buffer (an 8 GB card runs out). On one RTX A5000 with 16 CPUs, stage A takes about 0.7 h and stage B (30M steps, depth) about 2.5 h.
 
 ```bash
 FIRE="--task methanol_pool_fire --no_declare_frac 0.5"    # drop --task for propane

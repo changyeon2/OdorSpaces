@@ -44,8 +44,8 @@ def decimate(scene, faces):
     save_f32(m.vertex_matrix(), m.face_matrix(), f"{OUT}/{scene}/mesh_aligned.ply")
     stage = json.load(open(src_stage))  # keep the source's orientation and other stage attributes
     stage["render_asset"] = "../mesh_aligned.ply"
-    stage.pop("nav_asset", None)
-    stage.pop("collision_asset", None)
+    for k in ("nav_asset", "collision_asset", "semantic_asset", "semantic_descriptor_filename"):  # depth only
+        stage.pop(k, None)
     json.dump(stage, open(f"{OUT}/{scene}/habitat/replica_stage.stage_config.json", "w"), indent=2)
     return n0, ms.current_mesh().face_number()
 
